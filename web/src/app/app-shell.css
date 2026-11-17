@@ -80,7 +80,7 @@ body:has(.campus-marketplace) .app-header .site-header-inner {
   min-height: 65px;
   padding: 6px 2px;
   border-radius: 12px;
-  color: #595960;
+  color: var(--muted);
   font-size: 0.7rem;
   font-weight: 550;
   line-height: 1.2;
