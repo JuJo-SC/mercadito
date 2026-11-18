@@ -1729,8 +1729,9 @@ select {
   align-items: center;
   gap: 0.55rem;
   padding-inline: 0.8rem;
-  border: 1px solid rgba(24, 37, 45, 0.35);
-  background: #fffdf8;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
 }
 
 .price-input-wrap:focus-within {
@@ -6346,7 +6347,7 @@ select {
     box-shadow: 0 5px 18px rgba(29, 29, 31, 0.2);
   }
   .marketplace-filter-toggle[aria-expanded="true"] { visibility: hidden; }
-  .marketplace-filter-count { background: #fff; color: var(--signal); }
+  .marketplace-filter-count { background: var(--surface); color: var(--signal); border: 1px solid var(--rule); }
   .marketplace-filter-drawer[open] {
     display: block;
     position: fixed;
@@ -6581,4 +6582,11 @@ select {
   .landing-home .landing-intro .landing-hero { flex-direction: column; align-items: flex-start; justify-content: center; padding-block: 0; gap: 1.5rem; }
   .landing-intro .landing-copy h1 { max-width: 20ch; }
   .landing-intro .landing-description { max-width: 38ch; }
+}
+
+[data-theme="dark"] .seller-status-reserved,
+[data-theme="dark"] .seller-product-state .seller-status-reserved {
+  background: rgba(217, 119, 6, 0.2);
+  color: #fbbf24;
+  border-color: rgba(217, 119, 6, 0.35);
 }
