@@ -84,7 +84,7 @@ export async function listConversationsForStudent(
         currency: conversation.listing.currency,
         status: conversation.listing.status,
         photoUrl: conversation.listing.photos[0]
-          ? "/api/listings/" + encodeURIComponent(conversation.listing.id) + "/photo?position=" + conversation.listing.photos[0].position
+          ? "/api/listings/" + encodeURIComponent(conversation.listing.id) + "/photo?position=" + conversation.listing.photos[0].position + "&variant=thumb"
           : null,
       },
       otherStudentName:

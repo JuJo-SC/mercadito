@@ -85,7 +85,9 @@ export function ListingDetailDialog({
                   srcSet={`${listing.imageUrls[photoIndex]}&variant=thumb 480w, ${listing.imageUrls[photoIndex]} 1280w`}
                   sizes="(max-width: 640px) 100vw, 680px"
                   alt={"Foto " + (photoIndex + 1) + " de " + listing.title}
-                  decoding="async"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="auto"
                 />
               </button>
               {arrows}

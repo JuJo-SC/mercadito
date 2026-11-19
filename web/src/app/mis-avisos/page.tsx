@@ -42,7 +42,7 @@ export default async function MyListingsPage() {
   const unreadMessageCount = await unreadMessageCountPromise;
   const serializedListings = listings.map(({ photos, ...listing }) => ({
     ...listing,
-    photoUrl: photos[0] ? "/api/listings/" + encodeURIComponent(listing.id) + "/photo?position=" + photos[0].position : null,
+    photoUrl: photos[0] ? "/api/listings/" + encodeURIComponent(listing.id) + "/photo?position=" + photos[0].position + "&variant=thumb" : null,
     price: listing.price.toNumber(),
     createdAt: listing.createdAt.toISOString(),
   }));

@@ -1,10 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import { ImageOff } from "lucide-react";
 import { useState } from "react";
 
-export function ProductThumbnail({ photoUrl, title, className = "" }: {
+export function ProductThumbnail({
+  photoUrl,
+  title,
+  className = "",
+}: {
   photoUrl: string | null;
   title: string;
   className?: string;
@@ -19,14 +22,15 @@ export function ProductThumbnail({ photoUrl, title, className = "" }: {
   return (
     <span className={"product-thumbnail " + className}>
       {thumbUrl && failedUrl !== photoUrl ? (
-        <Image
+        // eslint-disable-next-line @next/next/no-img-element -- Miniaturas WebP optimizadas con renderizado inmediato al cambiar de pestaña.
+        <img
           src={thumbUrl}
           alt={title}
           width={144}
           height={144}
-          loading="lazy"
-          decoding="async"
-          unoptimized
+          loading="eager"
+          decoding="auto"
+          fetchPriority="high"
           onError={() => setFailedUrl(photoUrl)}
         />
       ) : (

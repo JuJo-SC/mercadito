@@ -23,7 +23,7 @@ type CachedThumb = {
 };
 
 const thumbnailCache = new Map<string, CachedThumb>();
-const MAX_THUMBNAIL_CACHE = 250;
+const MAX_THUMBNAIL_CACHE = 1000;
 
 export async function GET(
   request: Request,
@@ -79,7 +79,7 @@ export async function GET(
     select: {
       photos: {
         where: { position },
-        select: { data: true, mimeType: true },
+        select: { data: true, mimeType: true, width: true, height: true },
         take: 1,
       },
     },
@@ -103,6 +103,14 @@ export async function GET(
     if (cached) {
       imageData = cached.data;
       mimeType = cached.mimeType;
+    } else if (photo.mimeType === "image/webp" && photo.width <= 480 && photo.height <= 480) {
+      imageData = new Uint8Array(photo.data);
+      mimeType = "image/webp";
+      if (thumbnailCache.size >= MAX_THUMBNAIL_CACHE) {
+        const oldestKey = thumbnailCache.keys().next().value;
+        if (oldestKey) thumbnailCache.delete(oldestKey);
+      }
+      thumbnailCache.set(cacheKey, { data: imageData, mimeType });
     } else {
       try {
         const thumbBuffer = await sharp(photo.data)
@@ -113,7 +121,7 @@ export async function GET(
             fit: "inside",
             withoutEnlargement: true,
           })
-          .webp({ quality: 80, effort: 4 })
+          .webp({ quality: 78, effort: 2 })
           .toBuffer();
 
         imageData = new Uint8Array(thumbBuffer.buffer, thumbBuffer.byteOffset, thumbBuffer.byteLength);

@@ -464,16 +464,14 @@ export function Marketplace({
                     >
                       <span className="product-card-media">
                         {firstPhoto && thumbPhoto ? (
-                          // eslint-disable-next-line @next/next/no-img-element -- Fotos privadas optimizadas para móvil y escritorio.
+                          // eslint-disable-next-line @next/next/no-img-element -- Miniaturas WebP optimizadas con renderizado inmediato al cambiar de pestaña.
                           <img
                             className="product-card-image"
                             src={thumbPhoto}
-                            srcSet={`${thumbPhoto} 480w, ${firstPhoto} 1280w`}
-                            sizes="(max-width: 640px) 48vw, (max-width: 1024px) 31vw, 280px"
                             alt={"Foto de " + listing.title}
-                            loading={index < 4 ? "eager" : "lazy"}
-                            fetchPriority={index < 2 ? "high" : "auto"}
-                            decoding="async"
+                            loading={index < 8 ? "eager" : "lazy"}
+                            fetchPriority={index < 4 ? "high" : "auto"}
+                            decoding="auto"
                           />
                         ) : (
                           <span className="product-card-no-image">
