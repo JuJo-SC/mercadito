@@ -1,12 +1,15 @@
-/* Catalog: photo outline and one compact row, matching the approved preview. */
-body:has(.app-header.is-authenticated) .campus-marketplace{padding-top:12px}
-body:has(.app-header.is-authenticated) .campus-marketplace .marketplace-results .product-grid{margin-top:0;gap:10px 8px}
+/* Catalog: borderless sharp photos, larger footprint and compact vertical rhythm. */
+body:has(.app-header.is-authenticated) .campus-marketplace{width:min(calc(100% - 28px),1520px);padding-top:8px}
+body:has(.app-header.is-authenticated) .campus-marketplace .marketplace-results .product-grid{margin-top:0;gap:8px 4px}
+@media(min-width:1021px){body:has(.app-header.is-authenticated) .campus-marketplace .marketplace-results .product-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
 body .campus-marketplace .product-grid .product-card{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;display:flex;flex-direction:column;gap:0}
-body .campus-marketplace .product-grid .product-card-media{border:1px solid var(--rule);box-sizing:border-box;border-radius:12px;aspect-ratio:1;display:block;width:100%;overflow:hidden;flex:none}
+body .campus-marketplace .product-grid .product-card:focus-visible{outline-offset:-2px}
+body .campus-marketplace .product-grid .product-card-media{border:0;box-sizing:border-box;border-radius:0;aspect-ratio:1;display:block;width:100%;overflow:hidden;flex:none}
+body .campus-marketplace .product-grid .product-card-photo-count{border-radius:4px}
 body .campus-marketplace .product-grid .product-card-image{display:block;width:100%;height:100%;object-fit:cover}
-body .campus-marketplace .product-card .product-card-copy{display:flex;flex-direction:row;align-items:baseline;gap:7px;padding:7px 1px 1px;flex:none;min-width:0;width:100%}
-body .campus-marketplace .product-card .product-card-price{font-size:1rem;line-height:1.35;letter-spacing:-.02em;white-space:nowrap;flex:none;order:0;font-weight:700;margin:0}
-body .campus-marketplace .product-card .product-card-title{display:block;min-width:0;min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.84rem;line-height:1.35;font-weight:500;margin:0;order:0}
+body .campus-marketplace .product-card .product-card-copy{display:flex;flex-direction:row;align-items:baseline;gap:7px;padding:5px 4px 1px;flex:none;min-width:0;width:100%}
+body .campus-marketplace .product-card .product-card-price{font-size:1rem;line-height:1.25;letter-spacing:-.02em;white-space:nowrap;flex:none;order:0;font-weight:700;margin:0}
+body .campus-marketplace .product-card .product-card-title{display:block;min-width:0;min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.84rem;line-height:1.25;font-weight:500;margin:0;order:0}
 .listing-detail-refined{width:min(74rem,calc(100vw - 32px))}
 .listing-detail-refined .listing-detail-shell{grid-template-columns:minmax(0,1.25fr) minmax(360px,1fr);max-height:min(88dvh,54rem)}
 .listing-detail-refined .listing-detail-gallery{grid-column:1;grid-row:1;padding:16px}
@@ -45,11 +48,12 @@ body .campus-marketplace .product-card .product-card-title{display:block;min-wid
 .listing-photo-lightbox .listing-detail-close{top:10px;right:10px}
 .listing-detail-photo-button:focus-visible,.listing-detail-refined button:focus-visible,.listing-photo-lightbox button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 @media(max-width:760px){
-body:has(.app-header.is-authenticated) .campus-marketplace{padding-top:10px}
-body:has(.app-header.is-authenticated) .campus-marketplace .marketplace-results .product-grid{gap:10px 6px}
-body .campus-marketplace .product-card .product-card-copy{gap:5px;padding-top:6px}
-body .campus-marketplace .product-card .product-card-price{font-size:.86rem}
-body .campus-marketplace .product-card .product-card-title{font-size:.76rem}
+body:has(.app-header.is-authenticated) .campus-marketplace{width:100%;padding-top:2px}
+body:has(.app-header.is-authenticated) .campus-marketplace .marketplace-results .product-grid{gap:6px 3px}
+body:has(.app-header.is-authenticated) .campus-marketplace .result-message,body:has(.app-header.is-authenticated) .campus-marketplace .product-pagination{margin-inline:12px}
+body .campus-marketplace .product-card .product-card-copy{gap:5px;padding:4px 8px 1px}
+body .campus-marketplace .product-card .product-card-price{font-size:.86rem;line-height:1.2}
+body .campus-marketplace .product-card .product-card-title{font-size:.76rem;line-height:1.2}
 .listing-detail-refined{inset:50% auto auto 50%;width:min(430px,calc(100% - 24px));height:auto;max-height:calc(100dvh - 24px);transform:translate(-50%,-50%);border-radius:20px}
 .listing-detail-refined .listing-detail-shell{display:block;height:auto;max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b9cbc4 transparent}
 .listing-detail-refined .listing-detail-scroll{height:auto;max-height:none;overflow:visible}
