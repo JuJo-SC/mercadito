@@ -5,7 +5,7 @@ import type { FormEvent } from "react";
 import { submitMessageOnEnter } from "@/features/conversations/lib/submit-message-on-enter";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Send } from "lucide-react";
+import { ArrowRight, MessageCircle, Send } from "lucide-react";
 
 const quickPrompts = [
   { label: "¿Sigue disponible?", text: "¡Hola! ¿Aún la tienes disponible?" },
@@ -58,7 +58,11 @@ export function StartConversationForm({
   }
 
   if (sellerId === currentUserId) {
-    return <p className="notice-contact-note">Esta es tu publicación. Las personas interesadas pueden escribirte aquí.</p>;
+    return (
+      <p className="notice-contact-note">
+        Esta es tu publicación. Los estudiantes interesados pueden escribirte desde aquí.
+      </p>
+    );
   }
 
   async function startConversation(event: FormEvent<HTMLFormElement>) {
@@ -101,8 +105,8 @@ export function StartConversationForm({
 
   const limitId = `first-message-limit-${listingId}`;
   const keyboardHelpId = `first-message-keyboard-help-${listingId}`;
-
   const errorId = "first-message-error-" + listingId;
+
   const messageInput = (
     <textarea
       ref={textareaRef}
@@ -117,16 +121,16 @@ export function StartConversationForm({
       required
     />
   );
+
   const submitButton = (
     <button
       className={compact ? "notice-contact-send" : "button-ink"}
       type="submit"
-      aria-label={compact ? (sending ? "Enviando mensaje" : "Enviar mensaje") : undefined}
       aria-busy={sending}
       disabled={sending || !body.trim()}
     >
       {compact ? (
-        <Send aria-hidden="true" size={19} strokeWidth={1.8} />
+        <span>{sending ? "Enviando…" : "Enviar"}</span>
       ) : (
         <>
           {sending ? "Enviando…" : "Enviar pregunta"}
@@ -136,32 +140,48 @@ export function StartConversationForm({
     </button>
   );
 
+  const chips = (
+    <div className="notice-contact-chips" role="group" aria-label="Mensajes rápidos">
+      {quickPrompts.map((prompt) => (
+        <button
+          key={prompt.label}
+          className="notice-contact-chip"
+          type="button"
+          onClick={() => {
+            setBody(prompt.text);
+            textareaRef.current?.focus();
+          }}
+        >
+          {prompt.label}
+        </button>
+      ))}
+    </div>
+  );
+
   return (
     <form className={"notice-contact-form" + (compact ? " is-inline" : "")} onSubmit={startConversation}>
       {!compact ? <h3>Pregunta por esta publicación</h3> : null}
-      <label htmlFor={"first-message-" + listingId}>{compact ? "Escribir a " : "Primer mensaje para "}{sellerName}</label>
-      <div className="notice-contact-chips" role="group" aria-label="Mensajes rápidos">
-        {quickPrompts.map((prompt) => (
-          <button
-            key={prompt.label}
-            className="notice-contact-chip"
-            type="button"
-            onClick={() => {
-              setBody(prompt.text);
-              textareaRef.current?.focus();
-            }}
-          >
-            {prompt.label}
-          </button>
-        ))}
-      </div>
       {compact ? (
-        <div className="notice-contact-compose">
-          {messageInput}
-          {submitButton}
+        <div className="notice-contact-heading">
+          <span className="notice-contact-icon" aria-hidden="true">
+            <MessageCircle size={14} strokeWidth={2.2} />
+          </span>
+          <label htmlFor={"first-message-" + listingId}>Envía un mensaje al vendedor</label>
         </div>
       ) : (
+        <label htmlFor={"first-message-" + listingId}>Primer mensaje para {sellerName}</label>
+      )}
+      {compact ? (
         <>
+          <div className="notice-contact-compose">
+            {messageInput}
+            {submitButton}
+          </div>
+          {chips}
+        </>
+      ) : (
+        <>
+          {chips}
           {messageInput}
           <p className="message-keyboard-hint" id={keyboardHelpId}>
             Enter para enviar · Shift+Enter para otra línea
